@@ -48,6 +48,33 @@ export const getProfileDetailsByRole = async (
   }
 };
 
+export interface ProfileEarnings {
+  profile_id: number;
+  user_id: number;
+  name: string;
+  email: string;
+  phone: string;
+  business_name?: string | null;
+  total_earnings: number;
+  completed_events: number;
+}
+
+export const getEarningsByRole = async (role: ProfileRole, search?: string) => {
+  try {
+    let query = `role=${role}`;
+    if (search) query += `&search=${encodeURIComponent(search)}`;
+    const response = await networkCall<ProfileEarnings[]>(
+      `${API_ENDPOINTS.GET_EARNINGS}?${query}`,
+      {
+        method: "GET",
+      }
+    );
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};
+
 export interface VendorType {
   id: number;
   name: string;
@@ -100,6 +127,7 @@ export interface VendorProfileDetails {
   vendor_categories: VendorCategory[];
   pricing_details: PricingDetail[];
   work_gallery: WorkGalleryImage[];
+  work_links?: string[];
   bank_details: BankDetails;
 }
 

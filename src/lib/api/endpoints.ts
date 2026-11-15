@@ -11,6 +11,7 @@ export const API_ENDPOINTS = {
   GET_PROFILE_DETAILS_BY_ID: "/profile/general/get-profile-details-by-id",
   APPROVE_USER_PROFILE: "/profile/general/approve-user-profile",
   SUSPEND_USER: "/profile/general/suspend-user",
+  GET_EARNINGS: "/profile/general/get-earnings",
   GET_ALL_CLIENTS: "/agent-clients/clients",
   GET_ALL_EVENTS: "/agent-clients/events",
   COMPLETE_EVENT: "/agent-clients/events",

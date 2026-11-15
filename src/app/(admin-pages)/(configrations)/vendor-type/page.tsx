@@ -2,15 +2,11 @@
 import AddVendorTypeModal from "@/components/modals/configrations/AddVendorTypeModal";
 import BasicTable from "@/components/ui/table/BasicTable";
 import React from "react";
-import { useQuery } from "@tanstack/react-query";
 import { VENDOR_TYPE_COLUMNS } from "@/components/columns/configrations";
-import { getVendorAllTypes } from "@/lib/api/services/configrations/vendortype";
+import { useConfigrations } from "@/context/configrationContext";
 
 export default function Page() {
-  const { data: vendorTypes = [], isLoading } = useQuery({
-    queryKey: ["vendor-types"],
-    queryFn: async () => (await getVendorAllTypes()).data,
-  });
+  const { vendorTypes, isLoading } = useConfigrations();
 
   return (
     <div>

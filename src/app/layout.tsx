@@ -6,7 +6,6 @@ import { ToastProvider } from "@/components/ui/toast";
 import { SidebarProvider } from "@/context/SidebarContext";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { AuthProvider } from "@/context/AuthContext";
-import { ConfigrationProvider } from "@/context/configrationContext";
 import { QueryProvider } from "@/context/QueryProvider";
 
 const outfit = Outfit({
@@ -25,9 +24,7 @@ export default function RootLayout({
           <ThemeProvider>
             <AuthProvider>
               <AuthGuard>
-                <ConfigrationProvider>
-                  <SidebarProvider>{children}</SidebarProvider>
-                </ConfigrationProvider>
+                <SidebarProvider>{children}</SidebarProvider>
               </AuthGuard>
             </AuthProvider>
             <ToastProvider />

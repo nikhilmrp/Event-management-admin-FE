@@ -127,6 +127,7 @@ export interface VendorProfileDetails {
   vendor_categories: VendorCategory[];
   pricing_details: PricingDetail[];
   work_gallery: WorkGalleryImage[];
+  work_links?: string[];
   bank_details: BankDetails;
 }
 

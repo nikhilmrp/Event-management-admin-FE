@@ -159,6 +159,22 @@ export default function ProfileViewModal({ profileId, role, trigger }: ProfileAp
                       <p className="text-sm text-gray-500 dark:text-gray-400">No images uploaded</p>
                     )}
                   </Section>
+
+                  <Section title="Work Links">
+                    {vendorData.work_links?.length ? (
+                      <ul className="space-y-1.5 text-sm text-gray-800 dark:text-white/90">
+                        {vendorData.work_links.map((link, index) => (
+                          <li key={`${link}-${index}`} className="break-all">
+                            {link}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="text-sm text-gray-500 dark:text-gray-400">
+                        No work links added
+                      </p>
+                    )}
+                  </Section>
                 </>
               ) : (
                 <Section title="Personal Information">

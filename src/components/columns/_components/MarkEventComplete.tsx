@@ -21,6 +21,7 @@ export default function MarkEventComplete({ eventId, eventName }: MarkEventCompl
     onSuccess: (res) => {
       toast.success(res.message || "Event marked as complete");
       queryClient.invalidateQueries({ queryKey: ["events"] });
+      queryClient.invalidateQueries({ queryKey: ["earnings"] });
       setIsOpen(false);
     },
     onError: (error) => {

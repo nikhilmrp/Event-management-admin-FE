@@ -1,33 +1,20 @@
 "use client";
 import { getVendorAllTypes, VendorType } from "@/lib/api/services/configrations/vendortype";
-import { createContext, useContext, useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 
-type Configurations = {
-  vendorTypes: VendorType[];
-};
+export const VENDOR_TYPES_QUERY_KEY = ["vendor-types"] as const;
 
-const ConfigrationContext = createContext<Configurations | undefined>(undefined);
-
-export const ConfigrationProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [vendorTypes, setVendorTypes] = useState<VendorType[]>([]);
-  const fetchVendorTypes = async () => {
-    const res = await getVendorAllTypes();
-    setVendorTypes(res.data);
-  };
-
-  useEffect(() => {
-    fetchVendorTypes();
-  }, []);
-
-  return (
-    <ConfigrationContext.Provider value={{ vendorTypes }}>{children}</ConfigrationContext.Provider>
-  );
-};
-
+/**
+ * Cached configuration data, fetched on demand via react-query.
+ * Only fetches when a component using this hook mounts (i.e. not on public pages).
+ * Every consumer of VENDOR_TYPES_QUERY_KEY must store raw VendorType[] to keep the cache consistent.
+ */
 export const useConfigrations = () => {
-  const context = useContext<Configurations | undefined>(ConfigrationContext);
-  if (!context) {
-    throw new Error("useConfigrations must be used within a ConfigrationProvider");
-  }
-  return context;
+  const { data: vendorTypes = [], isLoading } = useQuery<VendorType[]>({
+    queryKey: VENDOR_TYPES_QUERY_KEY,
+    queryFn: async () => (await getVendorAllTypes()).data,
+    staleTime: 5 * 60 * 1000,
+  });
+
+  return { vendorTypes, isLoading };
 };

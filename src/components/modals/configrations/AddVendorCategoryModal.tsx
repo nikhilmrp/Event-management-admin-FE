@@ -8,10 +8,10 @@ import { Controller, Resolver, useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { Modal } from "@/components/ui/modal";
-import { useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMemo, useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Input from "@/components/form/input/InputField";
-import { getVendorAllTypes } from "@/lib/api/services/configrations/vendortype";
+import { useConfigrations } from "@/context/configrationContext";
 import { createVendorCategory } from "@/lib/api/services/configrations/vendorCategries";
 import { toast } from "react-toastify";
 
@@ -83,16 +83,11 @@ const AddVendorCategoryModal = ({ onSuccess }: { onSuccess?: () => void }) => {
     }
   };
 
-  const { data: vendorTypes = [] } = useQuery({
-    queryKey: ["vendor-types"],
-    queryFn: async () => {
-      const res = await getVendorAllTypes();
-      return res.data?.map((vendorType) => ({
-        label: vendorType.name,
-        value: vendorType.id,
-      })) as SelectOption[];
-    },
-  });
+  const { vendorTypes } = useConfigrations();
+  const vendorTypeOptions = useMemo<SelectOption[]>(
+    () => vendorTypes.map((vendorType) => ({ label: vendorType.name, value: vendorType.id })),
+    [vendorTypes]
+  );
 
   return (
     <div>
@@ -122,7 +117,7 @@ const AddVendorCategoryModal = ({ onSuccess }: { onSuccess?: () => void }) => {
                 placeholder="Select vendor type"
                 error={!!errors.vendor_type_id}
                 hint={errors.vendor_type_id?.message}
-                options={vendorTypes}
+                options={vendorTypeOptions}
               />
             </div>
             <div className="flex items-center justify-start">
